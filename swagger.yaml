@@ -567,6 +567,8 @@ components:
         - If a DEX is indicated, the route will **only use** that DEX
         - Full list of DEXes here: https://lite-api.jup.ag/swap/v1/program-id-to-label
       in: query
+      style: form
+      explode: false
       schema:
         type: array
         items:
@@ -579,6 +581,8 @@ components:
         - If a DEX is indicated, the route will **not use** that DEX
         - Full list of DEXes here: https://lite-api.jup.ag/swap/v1/program-id-to-label
       in: query
+      style: form
+      explode: false
       schema:
         type: array
         items:

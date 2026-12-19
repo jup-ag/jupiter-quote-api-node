@@ -129,11 +129,11 @@ export class SwapApi extends runtime.BaseAPI {
         }
 
         if (requestParameters.dexes) {
-            queryParameters['dexes'] = requestParameters.dexes;
+            queryParameters['dexes'] = requestParameters.dexes.join(runtime.COLLECTION_FORMATS["csv"]);
         }
 
         if (requestParameters.excludeDexes) {
-            queryParameters['excludeDexes'] = requestParameters.excludeDexes;
+            queryParameters['excludeDexes'] = requestParameters.excludeDexes.join(runtime.COLLECTION_FORMATS["csv"]);
         }
 
         if (requestParameters.restrictIntermediateTokens !== undefined) {
