@@ -54,3 +54,28 @@ jupiterQuoteApi.quoteGet({
 ## Examples
 
 Checkout the [example in the repo](/example/index.ts).
+
+### Use swap instructions with Solana Kit
+
+The [Kit adapter](./example/utils/toKitInstruction.ts) converts one instruction
+from `swapInstructionsPost` into a Kit `Instruction`. It validates addresses,
+preserves account order and signer privileges, and decodes the base64 data.
+To use it in another project, install `@jup-ag/api` and `@solana/kit`, then
+copy the helper to `example/utils/toKitInstruction.ts`. This example uses Kit 8
+and Node.js 20.18 or later. The API client itself has no runtime dependency on Kit.
+
+```typescript
+import { toKitInstruction } from "./example/utils/toKitInstruction";
+
+const response = await jupiterQuoteApi.swapInstructionsPost({
+  swapRequest: { quoteResponse, userPublicKey },
+});
+const swap = toKitInstruction(response.swapInstruction);
+const setup = response.setupInstructions.map(toKitInstruction);
+```
+
+This converts individual instructions. When assembling a transaction, also
+handle any compute budget, cleanup and other instructions returned by Jupiter
+and resolve the lookup tables listed in `addressLookupTableAddresses`.
+
+Run the offline checks with `pnpm exec vitest run tests/toKitInstruction.test.ts`.
